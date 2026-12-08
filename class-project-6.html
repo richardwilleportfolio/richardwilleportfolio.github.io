@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Designing a Ball Management System for a Golf Chipping Net — Richard Wille</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F5F2EC;
+    --panel: #FFFFFF;
+    --text: #17160F;
+    --muted: #6B675E;
+    --accent: #D9632B;
+    --accent-soft: #F4DCC9;
+    --border: #E2DCD0;
+  }
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{ font-family:'Space Grotesk', sans-serif; letter-spacing:-0.01em; }
+  a{ color:inherit; }
+  img{ max-width:100%; display:block; }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--accent); font-weight:500;
+  }
+
+  /* ---------- BACK NAV ---------- */
+  .backnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,242,236,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .backnav .inner{
+    max-width:1100px; margin:0 auto; padding:16px 32px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .backnav a{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:14px; font-weight:500; color:var(--text);
+    text-decoration:none;
+  }
+  .backnav a:hover{ color:var(--accent); }
+  .backnav .arrow{ color:var(--accent); transition:transform .2s ease; }
+  .backnav a:hover .arrow{ transform:translateX(-4px); }
+
+  /* ---------- HERO ---------- */
+  .hero-image{
+    width:100%;
+    max-height:640px;
+    overflow:hidden;
+  }
+  .hero-image img{ width:100%; height:100%; object-fit:cover; }
+
+  .hero-text{
+    max-width:900px; margin:0 auto;
+    padding:56px 32px 16px;
+    text-align:center;
+  }
+  .hero-text .eyebrow{ display:block; margin-bottom:16px; }
+  .hero-text h1{
+    font-size:40px; font-weight:700; line-height:1.15;
+    margin-bottom:18px;
+  }
+  .hero-text .goal{
+    font-size:17px; color:var(--muted); max-width:720px; margin:0 auto;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .section{
+    max-width:760px; margin:0 auto;
+    padding:52px 32px;
+  }
+  .section.wide{ max-width:1000px; }
+  .section + .section{ border-top:1px solid var(--border); }
+
+  .section h2{
+    font-size:28px; font-weight:700; margin-bottom:24px;
+  }
+  .subhead{
+    margin-top:36px; margin-bottom:10px;
+  }
+  .subhead:first-child{ margin-top:0; }
+  .subhead h3{
+    font-size:18px; font-weight:600; margin-bottom:10px;
+  }
+  .section p{ font-size:16px; color:var(--text); margin-bottom:14px; }
+  .section p:last-child{ margin-bottom:0; }
+
+  .figure{ margin:24px 0; }
+  .figure img{
+    border-radius:6px; border:1px solid var(--border);
+    margin:0 auto;
+  }
+  .figure.framed img{ background:#fff; }
+  .caption{
+    font-size:13px; color:var(--muted); font-style:italic;
+    text-align:center; margin-top:10px;
+  }
+
+  /* ---------- PULL QUOTES ---------- */
+  .quote-row{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:16px;
+    margin:28px 0;
+  }
+  .quote-card{
+    background:var(--accent-soft);
+    border-radius:16px;
+    padding:20px 18px;
+    font-size:14.5px;
+    font-style:italic;
+    color:#5c3010;
+    line-height:1.5;
+  }
+  @media (max-width:700px){
+    .quote-row{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- PERSONAS ---------- */
+  .persona-row{
+    display:grid; grid-template-columns:1fr 1fr; gap:24px;
+    margin:28px 0;
+  }
+  .persona-card{
+    border:1px solid var(--border); border-radius:10px;
+    padding:20px; background:var(--panel);
+  }
+  .persona-card img{
+    width:72px; height:72px; border-radius:50%;
+    object-fit:cover; margin-bottom:14px;
+    border:2px solid var(--accent-soft);
+  }
+  .persona-card h4{ font-size:16px; font-weight:600; margin-bottom:6px; }
+  .persona-meta{ font-size:13px; color:var(--muted); margin-bottom:12px; line-height:1.6; }
+  .persona-bg{ font-size:14px; color:var(--text); }
+  @media (max-width:700px){
+    .persona-row{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- DOMAIN PHOTO ROW ---------- */
+  .domain-row{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px;
+    margin:24px 0;
+  }
+  .domain-item img{
+    width:100%; aspect-ratio:1/1; object-fit:cover;
+    border-radius:8px; border:1px solid var(--border);
+  }
+  .domain-item .label{
+    font-size:12px; color:var(--muted); text-align:center; margin-top:6px;
+  }
+  @media (max-width:700px){
+    .domain-row{ grid-template-columns:repeat(2,1fr); }
+  }
+
+  /* ---------- SIDE BY SIDE PHOTO PAIRS ---------- */
+  .photo-pair{
+    display:grid; grid-template-columns:1fr 1fr; gap:16px;
+    margin:24px 0;
+  }
+  .photo-pair img{
+    border-radius:6px; border:1px solid var(--border);
+    width:100%; height:100%; object-fit:cover;
+  }
+  @media (max-width:700px){
+    .photo-pair{ grid-template-columns:1fr; }
+  }
+
+  /* ---------- CAROUSEL ---------- */
+  .carousel{
+    margin:28px 0;
+    display:flex; flex-direction:column; align-items:center;
+  }
+  .carousel-frame{
+    width:100%; max-width:680px;
+    aspect-ratio:4/3;
+    background:#fff;
+    border:1px solid var(--border);
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    overflow:hidden;
+    position:relative;
+  }
+  .carousel-frame img{
+    max-width:94%; max-height:94%;
+    object-fit:contain;
+  }
+  .carousel-controls{
+    display:flex; align-items:center; gap:18px;
+    margin-top:16px;
+  }
+  .carousel-btn{
+    width:38px; height:38px; border-radius:50%;
+    border:1px solid var(--border); background:var(--panel);
+    display:flex; align-items:center; justify-content:center;
+    cursor:pointer; font-size:16px; color:var(--text);
+    transition:all .2s ease;
+  }
+  .carousel-btn:hover{ border-color:var(--accent); color:var(--accent); }
+  .carousel-counter{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px; color:var(--muted); min-width:60px; text-align:center;
+  }
+
+  /* ---------- VIDEO PLAYER ---------- */
+  .video-player{
+    margin:28px 0;
+    max-width:720px; margin-left:auto; margin-right:auto;
+    position:relative;
+    border-radius:8px; overflow:hidden;
+    border:1px solid var(--border);
+    background:#000;
+  }
+  .video-player video{ width:100%; display:block; }
+  .video-poster{
+    width:100%; aspect-ratio:16/9; object-fit:cover; display:block;
+    cursor:pointer;
+  }
+  .video-overlay{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    background:rgba(0,0,0,0.25);
+    cursor:pointer;
+  }
+  .video-overlay-btn{
+    width:72px; height:72px; border-radius:50%;
+    background:rgba(255,255,255,0.92);
+    display:flex; align-items:center; justify-content:center;
+    font-size:28px; color:var(--accent);
+    transition:transform .2s ease;
+  }
+  .video-overlay:hover .video-overlay-btn{ transform:scale(1.08); }
+  .video-overlay.ended{ background:rgba(0,0,0,0.45); }
+  .video-overlay-label{
+    position:absolute; bottom:18px; left:0; right:0;
+    text-align:center; color:#fff; font-size:13px; font-weight:500;
+    letter-spacing:0.03em;
+  }
+
+  footer{
+    text-align:center; padding:40px 32px 60px;
+    font-size:13px; color:var(--muted);
+  }
+  footer a{ color:var(--accent); text-decoration:none; }
+
+  @media (max-width:700px){
+    .hero-text h1{ font-size:30px; }
+    .section{ padding:40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="backnav">
+  <div class="inner">
+    <a href="index.html"><span class="arrow">←</span> Back to Portfolio</a>
+  </div>
+</div>
+
+<div class="hero-image">
+  <img src="p6-hero.jpg" alt="Golf chipping net ball management system prototype">
+</div>
+
+<div class="hero-text">
+  <span class="eyebrow">CLASS PROJECT &middot; USER-CENTERED DESIGN</span>
+  <h1>Designing a Ball Management System for a Golf Chipping Net</h1>
+  <p class="goal">Goal: Design a ball management system that interfaces with the BirdieBlast chipping net, reduces time to retrieve balls, and reduces discomfort from bending down to constantly position balls in the practice area.</p>
+</div>
+
+<!-- MISSION STATEMENT -->
+<div class="section">
+  <h2>Mission Statement</h2>
+  <div class="subhead"><h3>Primary Market</h3></div>
+  <p>Golfers with little free time or that live in urban areas looking for better indoor practice solutions. Effective solutions are those that can be used inside the golfer's living space at any time of day to fit a busy schedule.</p>
+  <div class="subhead"><h3>Methodology</h3></div>
+  <p>I applied user-centered design techniques to identify stakeholder needs, generate concept variants, and iteratively prototype. The user was involved at every step through interviews, observations, surveys, and prototype testing.</p>
+  <div class="figure" style="max-width:420px;">
+    <img src="p6-birdieblast-net.jpg" alt="BirdieBlast chipping net">
+    <p class="caption">The BirdieBlast Chipping Net</p>
+  </div>
+</div>
+
+<!-- CUSTOMER NEED FINDING -->
+<div class="section wide">
+  <h2>Customer Need Finding</h2>
+
+  <div class="subhead"><h3>Interviews</h3></div>
+  <p>I used the Green's Contextual Needs Assessment methodology to interview stakeholders and establish context scenarios for use of the chipping net. This better defined the "where", "how", and "who" for the chipping net and served as the basis for the customer needs list below. Some need categories include ball catching, ball management, practice feedback, and durability.</p>
+
+  <div class="subhead"><h3>Observations</h3></div>
+  <p>I conducted Voice of the Customer observations to receive direct feedback on the current chipping net design. Through recording likes, dislikes, and improvements, I recognized patterns of which needs were repeatedly mentioned by users. This helped prioritize and assign weights to the various customer needs from the interviews, such as ball retrieval, miss accommodation, and stable hitting surface.</p>
+
+  <div class="quote-row">
+    <div class="quote-card">"I wish there was a tray to put the balls on to transport back and forth."</div>
+    <div class="quote-card">"The balls bounce and roll far away in the event of a miss."</div>
+    <div class="quote-card">"The turf mat slid when impacted. It would help if it was anchored."</div>
+  </div>
+
+  <div class="subhead"><h3>Survey</h3></div>
+  <p>I created a quantitative survey and distributed it through peers and social media. The survey questions mainly asked about people's prior experiences with chipping nets. I filtered the survey results to only include responses from users that had owned and used a chipping net before.</p>
+  <p>The Likert scale results in the chart reflect that the net remaining in place and catching the balls without them bouncing out are important aspects of the design. In addition, easy ball retrieval and ability to tell where the shot landed are also important.</p>
+  <div class="figure">
+    <img src="p6-survey-chart.jpg" alt="Importance of Golf Chipping Net Features survey chart" style="max-width:720px;">
+  </div>
+
+  <div class="subhead"><h3>Personas</h3></div>
+  <p>From demographic survey data and observation, I formed two personas of the typical chipping net user. In addition to lifestyle, I explored motivations, goals, needs, and wants in the personas. For example, Alex's goals include balancing work life with recreation and improving his skills without committing excess time and money. Ryan's goals are more family-centered in that he wants to maintain his skill with limited time and be able to practice in a way that accommodates a fluctuating family schedule.</p>
+  <div class="persona-row">
+    <div class="persona-card">
+      <img src="p6-persona-alex.jpg" alt="Alex Campbell">
+      <h4>Alex Campbell</h4>
+      <div class="persona-meta">Male &middot; Age 28 &middot; Single<br>Full-Time Accountant</div>
+      <div class="persona-bg">Alex enjoys playing golf recreationally with friends on the weekends but struggles with consistent short-range chipping. Visiting a golf facility for practice sessions during the week feels inconvenient and expensive, so Alex uses a chipping net at home. He also has other events and responsibilities in his life such as work outings, dating, and other social events.</div>
+    </div>
+    <div class="persona-card">
+      <img src="p6-persona-ryan.jpg" alt="Ryan Mitchell">
+      <h4>Ryan Mitchell</h4>
+      <div class="persona-meta">Male &middot; Age 33 &middot; Married<br>Full-time Electrical Engineer</div>
+      <div class="persona-bg">Ryan has played golf most of his life but since having two kids, he has struggled to find time to practice and play while fulfilling his job duties and dad duties. Ryan wants to be able to maintain his skills without the need for a golf practice facility.</div>
+    </div>
+  </div>
+
+  <div class="subhead"><h3>Customer Needs List</h3></div>
+  <p>Combining the interviews, observations, survey data, and personas, I compiled the customer needs list for the chipping net. Reliable ball catching, stable hitting surface, and durable net structure carried the most weight, along with containing the balls to the net and accommodating misses. This needs list was the basis for forming quantitative engineering requirements and for functional modeling of the chipping net.</p>
+  <div class="figure framed">
+    <img src="p6-needs-list.jpg" alt="Customer needs list table" style="max-width:560px;">
+  </div>
+</div>
+
+<!-- HOUSE OF QUALITY -->
+<div class="section wide">
+  <h2>House of Quality</h2>
+  <p>I converted my weighted customer needs into engineering requirements with a House of Quality. Time to collect balls and catching area outside of the net were two of the highest ranked requirements. In addition, I compared how the existing chipping nets (including the BirdieBlast net) fulfilled needs in addition to my redesign. Finally, in the roof, I identified synergies and conflicts among the requirements, which allowed me to perform the TIPS/TRIZ idea generation method later.</p>
+  <div class="figure framed">
+    <img src="p6-hoq.jpg" alt="House of Quality matrix">
+  </div>
+</div>
+
+<!-- BLACK BOX MODEL -->
+<div class="section">
+  <h2>Black Box Model</h2>
+  <p>I first created a black box model showing the input and output flows with the overall chipping net function of catching balls. The input energy flow is human energy, and the input material flows are the ball and the club. The output flows include dissipated mechanical energy from the ball impacting the net, the club, the ball, and a signal flow if the ball hits the target.</p>
+  <div class="figure framed">
+    <img src="p6-blackbox.jpg" alt="Black box model diagram">
+  </div>
+</div>
+
+<!-- FUNCTIONAL MODEL BEFORE -->
+<div class="section">
+  <h2>Functional Model (Before Redesign)</h2>
+  <p>From the black box model, I created a functional model of the chipping net itself and how it utilizes the input flows. Human energy is converted into mechanical energy via the golf club and this energy is transferred to the ball. The ball is then caught in the net, dissipating the mechanical energy and exporting the visual signal that the ball hit the target.</p>
+  <div class="figure framed">
+    <img src="p6-functional-before.jpg" alt="Functional model before redesign">
+  </div>
+</div>
+
+<!-- IDEA GENERATION -->
+<div class="section wide">
+  <h2>Idea Generation</h2>
+
+  <div class="subhead"><h3>Mind Mapping</h3></div>
+  <p>I first utilized mind mapping to generate ideas for how to fulfill each of the needs from the customer needs list. I broke the mind map down into the same categories and brainstormed many ideas for each category. These ideas included both concepts already present in the BirdieBlast net (turf mat, poles, elastic straps, etc.) and new concepts I ideated (carpet, interlocking components, Velcro, etc.). These ideas were the basis of the other ideation techniques I used in the design process.</p>
+  <div class="figure framed">
+    <img src="p6-mindmap.jpg" alt="Mind map of design ideas" style="max-width:520px;">
+  </div>
+
+  <div class="subhead"><h3>6-3-5 Sketching</h3></div>
+  <p>I employed the 6-3-5 C-Sketch method with the help of 5 classmates. This resulted in 18 unique design sketches for the chipping net. A lot of these sketches incorporated combinations of ideas from the mind map as well as brand new ideas.</p>
+  <div class="carousel" id="carousel-635"></div>
+
+  <div class="subhead"><h3>Design by Analogy</h3></div>
+  <p>I also used design by analogy to further develop the generated concepts. I identified 5 near domains (bowling alley ball retriever, Skee-Ball game, basketball rebounding net, putting unit with ball return, and baseball pitch back) as well as 5 distant domains (cup-shaped leaves, camping tent, Roomba, utensil dispenser, and dancing video game mat). I was able to incorporate many of these domains into my final design variants as well as my prototypes.</p>
+  <div class="figure framed">
+    <img src="p6-analogy-sketch.jpg" alt="Design by analogy concept sketch" style="max-width:600px;">
+  </div>
+  <div class="domain-row">
+    <div class="domain-item"><img src="p6-domain-leaf.jpg" alt="Cup-shaped leaf"><div class="label">Cup-shaped leaf</div></div>
+    <div class="domain-item"><img src="p6-domain-dispenser.jpg" alt="Utensil dispenser"><div class="label">Utensil dispenser</div></div>
+    <div class="domain-item"><img src="p6-domain-skeeball.jpg" alt="Skee-Ball game"><div class="label">Skee-Ball game</div></div>
+    <div class="domain-item"><img src="p6-domain-hoop.jpg" alt="Basketball rebounding net"><div class="label">Basketball net</div></div>
+  </div>
+
+  <div class="subhead"><h3>TIPS/TRIZ</h3></div>
+  <p>The final concept generation I used was TIPS/TRIZ to resolve design conflicts in the golf chipping net. The conflicts I analyzed were time to collect balls and number of targets, successful catch rate and number of targets, and maximum deformation and impact force to withstand. Using the TIPS principles such as Principle of Dynamism and Principle of Local Quality, I ideated different solutions to these conflicts to incorporate into the final design variants.</p>
+
+  <div class="subhead"><h3>Final Design Variants</h3></div>
+  <p>I compiled all these concepts into 5 final design sketches. Note that some of the sketches use the existing chipping net design while others are a complete redesign. The design variants include a flaps and ramp addition to the existing chipping net, an electronic fold-up redesign, laser sensing, bullseye and gravity retrieval, and a collection box with a flywheel return.</p>
+  <div class="carousel" id="carousel-concepts"></div>
+
+  <div class="subhead"><h3>Concept Selection</h3></div>
+  <p>I then compared the 5 design variants against each other using a Pugh chart. I used 11 criteria ranging from reliable ball catching, ball retrieval, and practice feedback. Based on this analysis, the flaps and ramp concept scored the highest regardless of which concept was the datum. I decided to pursue this design variant for prototyping based on the Pugh chart results.</p>
+  <div class="figure framed">
+    <img src="p6-pugh-chart.jpg" alt="Pugh chart comparing design concepts">
+  </div>
+</div>
+
+<!-- PRELIMINARY PROTOTYPING -->
+<div class="section wide">
+  <h2>Preliminary Prototyping</h2>
+
+  <div class="subhead"><h3>Extender Flaps</h3></div>
+  <p>The first works-like prototype I made are extender flaps that interface with the existing net. The function of these flaps is to catch near misses and balls that hit the border fabric without going in a net pocket. The balls then gather in one area at the base of the net. I added one-way flaps to the front part of this extender so that low practice shots are not blocked by the extender but it still prevents balls from bouncing out.</p>
+
+  <div class="subhead"><h3>Ball Retrieval Ramp</h3></div>
+  <p>The second works-like prototype is a ramp that returns the balls back to the practice mat from the net. The user manually drops balls down the ramp, and they roll back to a contained area by the chipping mat.</p>
+  <div class="photo-pair" style="max-width:600px; margin-left:auto; margin-right:auto;">
+    <img src="p6-extender-1.jpg" alt="Extender flaps catching balls">
+    <img src="p6-extender-2.jpg" alt="Extender flap attachment close-up">
+  </div>
+  <div class="figure">
+    <img src="p6-ramp-overview.jpg" alt="Ball retrieval ramp overview" style="max-width:560px;">
+  </div>
+
+  <div class="subhead"><h3>Feedback</h3></div>
+  <p>Users reported more reliable catching of the balls by the chipping net assembly, upwards of 95% (fulfilling an engineering requirement from the House of Quality). This suggests that the extender helped fulfill this need to at least some extent. Users also liked the ramp and how they could drop all the balls down the ramp and not have to try to carry them all back.</p>
+  <p>To improve the prototype, users provided feedback on the final step of ball management: positioning the balls more easily on the chipping mat. The current prototypes do not account for this action; the ramp just feeds to a basic corral. Thus, some sort of ball dispenser would be useful.</p>
+  <div class="figure">
+    <img src="p6-feedback-photo.jpg" alt="Full prototype assembly" style="max-width:560px;">
+  </div>
+</div>
+
+<!-- FINAL PROTOTYPING -->
+<div class="section wide">
+  <h2>Final Prototyping</h2>
+
+  <div class="subhead"><h3>Ball Dispenser</h3></div>
+  <p>From the user feedback, I designed the third works-like prototype for the final prototype, a ball dispenser. The ball dispenser releases one ball at a time through the push of a lever (either with a golf club or the user's foot). The design blocks two balls from being released using two offset arms.</p>
+  <div class="figure">
+    <img src="p6-ball-dispenser.jpg" alt="Ball dispenser prototype" style="max-width:500px;">
+  </div>
+
+  <div class="subhead"><h3>Full System</h3></div>
+  <p>The final prototype system combines the three prototypes. The extender flaps accommodate misses and contain missed balls from bouncing away. Then, the user drops the collected balls down the ramp that feeds directly into the ball dispenser. They then practice chipping with the help of the ball dispenser. Once the balls run out, the user repeats the retrieval actions. See the demonstration below of this process:</p>
+  <div class="video-player" id="video-player"></div>
+
+  <p>Revisiting the functional model, it includes the same main function with one key addition from the redesign. After the ball is caught in the net, there is now a functional loop in the model where the user helps retrieve the ball and the ball is sent back to the mat to be hit again. The output flows still apply, only the process is on loop with the addition of the ramp and ball dispenser.</p>
+  <div class="figure framed">
+    <img src="p6-functional-after.jpg" alt="Functional model after redesign">
+  </div>
+</div>
+
+<!-- FUTURE WORK -->
+<div class="section">
+  <h2>Future Work</h2>
+
+  <div class="subhead"><h3>Beta Prototype Plans</h3></div>
+  <p>Moving forward, I will develop a beta prototype of the system, focusing on the ball ramp. The works-like cardboard prototype is functional but has stability issues and is not portable according to user feedback. The beta prototype will address these issues with a more robust design and proper materials and fasteners. In addition, I plan to update the ball dispenser to tighten tolerances and reduce out-of-plane motion.</p>
+
+  <div class="subhead"><h3>Future Improvements</h3></div>
+  <p>In addition to the beta prototype, I also plan to make other future improvements to the chipping net design. Another piece of user feedback I received was that it would be better if the balls could be fed to the ramp automatically, so the user does not have to walk to the net to retrieve the balls. To address this, I will ideate ways to automate the ball retrieval and add another component to the existing prototype.</p>
+  <div class="figure">
+    <img src="p6-cad-ramp.jpg" alt="CAD render of beta ramp design" style="max-width:480px;">
+  </div>
+</div>
+
+<footer>
+  <a href="index.html">← Back to Portfolio</a>
+</footer>
+
+<script>
+  // ---------- CAROUSEL ----------
+  function buildCarousel(containerId, folder, count, pad) {
+    const container = document.getElementById(containerId);
+    let current = 0;
+    const frame = document.createElement('div');
+    frame.className = 'carousel-frame';
+    const img = document.createElement('img');
+    frame.appendChild(img);
+
+    const controls = document.createElement('div');
+    controls.className = 'carousel-controls';
+    const prevBtn = document.createElement('div');
+    prevBtn.className = 'carousel-btn';
+    prevBtn.innerHTML = '←';
+    const counter = document.createElement('div');
+    counter.className = 'carousel-counter';
+    const nextBtn = document.createElement('div');
+    nextBtn.className = 'carousel-btn';
+    nextBtn.innerHTML = '→';
+
+    controls.appendChild(prevBtn);
+    controls.appendChild(counter);
+    controls.appendChild(nextBtn);
+
+    container.appendChild(frame);
+    container.appendChild(controls);
+
+    function filenameFor(index) {
+      if (folder.includes('concepts')) {
+        return `${folder}/concept-${index + 1}.jpg`;
+      }
+      const num = String(index + 1).padStart(pad, '0');
+      return `${folder}/sketch-${num}.jpg`;
+    }
+    function update() {
+      img.src = filenameFor(current);
+      counter.textContent = `${current + 1} / ${count}`;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      current = (current - 1 + count) % count;
+      update();
+    });
+    nextBtn.addEventListener('click', () => {
+      current = (current + 1) % count;
+      update();
+    });
+
+    update();
+  }
+
+  buildCarousel('carousel-635', 'carousel-635', 18, 2);
+  buildCarousel('carousel-concepts', 'carousel-concepts', 5, 1);
+
+  // ---------- VIDEO PLAYER ----------
+  (function() {
+    const container = document.getElementById('video-player');
+    const poster = document.createElement('img');
+    poster.className = 'video-poster';
+    poster.src = 'p6-full-system-demo-poster.jpg';
+    poster.alt = 'Full system demonstration video';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'video-overlay';
+    overlay.innerHTML = '<div class="video-overlay-btn">▶</div><div class="video-overlay-label">Watch the demonstration</div>';
+
+    const wrapper = document.createElement('div');
+    wrapper.style.position = 'relative';
+    wrapper.appendChild(poster);
+    wrapper.appendChild(overlay);
+    container.appendChild(wrapper);
+
+    let video = null;
+
+    overlay.addEventListener('click', () => {
+      wrapper.innerHTML = '';
+      video = document.createElement('video');
+      video.src = 'p6-full-system-demo.mp4';
+      video.controls = true;
+      video.autoplay = true;
+      wrapper.appendChild(video);
+
+      video.addEventListener('ended', () => {
+        const replayOverlay = document.createElement('div');
+        replayOverlay.className = 'video-overlay ended';
+        replayOverlay.innerHTML = '<div class="video-overlay-btn">↻</div><div class="video-overlay-label">Watch Again</div>';
+        wrapper.appendChild(replayOverlay);
+        replayOverlay.addEventListener('click', () => {
+          replayOverlay.remove();
+          video.currentTime = 0;
+          video.play();
+        });
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
