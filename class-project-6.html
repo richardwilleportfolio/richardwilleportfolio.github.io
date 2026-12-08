@@ -58,11 +58,11 @@
 
   /* ---------- HERO ---------- */
   .hero-image{
-    width:100%;
-    max-height:640px;
-    overflow:hidden;
+    max-width:900px;
+    margin:0 auto 48px;
+    padding:0 32px;
   }
-  .hero-image img{ width:100%; height:100%; object-fit:cover; }
+  .hero-image img{ width:100%; height:auto; border-radius:6px; }
 
   .hero-text{
     max-width:900px; margin:0 auto;
@@ -269,24 +269,25 @@
   </div>
 </div>
 
-<div class="hero-image">
-  <img src="p6-hero.jpg" alt="Golf chipping net ball management system prototype">
-</div>
-
 <div class="hero-text">
   <span class="eyebrow">CLASS PROJECT &middot; USER-CENTERED DESIGN</span>
   <h1>Designing a Ball Management System for a Golf Chipping Net</h1>
-  <p class="goal">Goal: Design a ball management system that interfaces with the BirdieBlast chipping net, reduces time to retrieve balls, and reduces discomfort from bending down to constantly position balls in the practice area.</p>
+</div>
+
+<div class="hero-image">
+  <img src="p6-hero.jpg" alt="Golf chipping net ball management system prototype">
 </div>
 
 <!-- MISSION STATEMENT -->
 <div class="section">
   <h2>Mission Statement</h2>
+  <div class="subhead"><h3>Goal</h3></div>
+  <p>Design a ball management system that interfaces with the BirdieBlast chipping net, reduces time to retrieve balls, and reduces discomfort from bending down to constantly position balls in the practice area.</p>
   <div class="subhead"><h3>Primary Market</h3></div>
   <p>Golfers with little free time or that live in urban areas looking for better indoor practice solutions. Effective solutions are those that can be used inside the golfer's living space at any time of day to fit a busy schedule.</p>
   <div class="subhead"><h3>Methodology</h3></div>
   <p>I applied user-centered design techniques to identify stakeholder needs, generate concept variants, and iteratively prototype. The user was involved at every step through interviews, observations, surveys, and prototype testing.</p>
-  <div class="figure" style="max-width:420px;">
+  <div class="figure" style="max-width:420px; margin-left:auto; margin-right:auto;">
     <img src="p6-birdieblast-net.jpg" alt="BirdieBlast chipping net">
     <p class="caption">The BirdieBlast Chipping Net</p>
   </div>
@@ -313,6 +314,7 @@
   <p>The Likert scale results in the chart reflect that the net remaining in place and catching the balls without them bouncing out are important aspects of the design. In addition, easy ball retrieval and ability to tell where the shot landed are also important.</p>
   <div class="figure">
     <img src="p6-survey-chart.jpg" alt="Importance of Golf Chipping Net Features survey chart" style="max-width:720px;">
+    <p class="caption">Survey Results</p>
   </div>
 
   <div class="subhead"><h3>Personas</h3></div>
@@ -336,6 +338,7 @@
   <p>Combining the interviews, observations, survey data, and personas, I compiled the customer needs list for the chipping net. Reliable ball catching, stable hitting surface, and durable net structure carried the most weight, along with containing the balls to the net and accommodating misses. This needs list was the basis for forming quantitative engineering requirements and for functional modeling of the chipping net.</p>
   <div class="figure framed">
     <img src="p6-needs-list.jpg" alt="Customer needs list table" style="max-width:560px;">
+    <p class="caption">Customer Needs</p>
   </div>
 </div>
 
@@ -345,6 +348,7 @@
   <p>I converted my weighted customer needs into engineering requirements with a House of Quality. Time to collect balls and catching area outside of the net were two of the highest ranked requirements. In addition, I compared how the existing chipping nets (including the BirdieBlast net) fulfilled needs in addition to my redesign. Finally, in the roof, I identified synergies and conflicts among the requirements, which allowed me to perform the TIPS/TRIZ idea generation method later.</p>
   <div class="figure framed">
     <img src="p6-hoq.jpg" alt="House of Quality matrix">
+    <p class="caption">House of Quality</p>
   </div>
 </div>
 
@@ -354,6 +358,7 @@
   <p>I first created a black box model showing the input and output flows with the overall chipping net function of catching balls. The input energy flow is human energy, and the input material flows are the ball and the club. The output flows include dissipated mechanical energy from the ball impacting the net, the club, the ball, and a signal flow if the ball hits the target.</p>
   <div class="figure framed">
     <img src="p6-blackbox.jpg" alt="Black box model diagram">
+    <p class="caption">Black Box Model</p>
   </div>
 </div>
 
@@ -363,6 +368,7 @@
   <p>From the black box model, I created a functional model of the chipping net itself and how it utilizes the input flows. Human energy is converted into mechanical energy via the golf club and this energy is transferred to the ball. The ball is then caught in the net, dissipating the mechanical energy and exporting the visual signal that the ball hit the target.</p>
   <div class="figure framed">
     <img src="p6-functional-before.jpg" alt="Functional model before redesign">
+    <p class="caption">Functional Model Before Redesign</p>
   </div>
 </div>
 
@@ -374,17 +380,16 @@
   <p>I first utilized mind mapping to generate ideas for how to fulfill each of the needs from the customer needs list. I broke the mind map down into the same categories and brainstormed many ideas for each category. These ideas included both concepts already present in the BirdieBlast net (turf mat, poles, elastic straps, etc.) and new concepts I ideated (carpet, interlocking components, Velcro, etc.). These ideas were the basis of the other ideation techniques I used in the design process.</p>
   <div class="figure framed">
     <img src="p6-mindmap.jpg" alt="Mind map of design ideas" style="max-width:520px;">
+    <p class="caption">Mind Map</p>
   </div>
 
   <div class="subhead"><h3>6-3-5 Sketching</h3></div>
   <p>I employed the 6-3-5 C-Sketch method with the help of 5 classmates. This resulted in 18 unique design sketches for the chipping net. A lot of these sketches incorporated combinations of ideas from the mind map as well as brand new ideas.</p>
   <div class="carousel" id="carousel-635"></div>
+  <p class="caption">6-3-5 Sketches</p>
 
   <div class="subhead"><h3>Design by Analogy</h3></div>
   <p>I also used design by analogy to further develop the generated concepts. I identified 5 near domains (bowling alley ball retriever, Skee-Ball game, basketball rebounding net, putting unit with ball return, and baseball pitch back) as well as 5 distant domains (cup-shaped leaves, camping tent, Roomba, utensil dispenser, and dancing video game mat). I was able to incorporate many of these domains into my final design variants as well as my prototypes.</p>
-  <div class="figure framed">
-    <img src="p6-analogy-sketch.jpg" alt="Design by analogy concept sketch" style="max-width:600px;">
-  </div>
   <div class="domain-row">
     <div class="domain-item"><img src="p6-domain-leaf.jpg" alt="Cup-shaped leaf"><div class="label">Cup-shaped leaf</div></div>
     <div class="domain-item"><img src="p6-domain-dispenser.jpg" alt="Utensil dispenser"><div class="label">Utensil dispenser</div></div>
@@ -398,11 +403,13 @@
   <div class="subhead"><h3>Final Design Variants</h3></div>
   <p>I compiled all these concepts into 5 final design sketches. Note that some of the sketches use the existing chipping net design while others are a complete redesign. The design variants include a flaps and ramp addition to the existing chipping net, an electronic fold-up redesign, laser sensing, bullseye and gravity retrieval, and a collection box with a flywheel return.</p>
   <div class="carousel" id="carousel-concepts"></div>
+  <p class="caption">Final Design Variants</p>
 
   <div class="subhead"><h3>Concept Selection</h3></div>
   <p>I then compared the 5 design variants against each other using a Pugh chart. I used 11 criteria ranging from reliable ball catching, ball retrieval, and practice feedback. Based on this analysis, the flaps and ramp concept scored the highest regardless of which concept was the datum. I decided to pursue this design variant for prototyping based on the Pugh chart results.</p>
   <div class="figure framed">
     <img src="p6-pugh-chart.jpg" alt="Pugh chart comparing design concepts">
+    <p class="caption">Pugh Chart</p>
   </div>
 </div>
 
@@ -412,15 +419,17 @@
 
   <div class="subhead"><h3>Extender Flaps</h3></div>
   <p>The first works-like prototype I made are extender flaps that interface with the existing net. The function of these flaps is to catch near misses and balls that hit the border fabric without going in a net pocket. The balls then gather in one area at the base of the net. I added one-way flaps to the front part of this extender so that low practice shots are not blocked by the extender but it still prevents balls from bouncing out.</p>
-
-  <div class="subhead"><h3>Ball Retrieval Ramp</h3></div>
-  <p>The second works-like prototype is a ramp that returns the balls back to the practice mat from the net. The user manually drops balls down the ramp, and they roll back to a contained area by the chipping mat.</p>
   <div class="photo-pair" style="max-width:600px; margin-left:auto; margin-right:auto;">
     <img src="p6-extender-1.jpg" alt="Extender flaps catching balls">
     <img src="p6-extender-2.jpg" alt="Extender flap attachment close-up">
   </div>
+  <p class="caption">Extender flaps and how they interface with the chipping net</p>
+
+  <div class="subhead"><h3>Ball Retrieval Ramp</h3></div>
+  <p>The second works-like prototype is a ramp that returns the balls back to the practice mat from the net. The user manually drops balls down the ramp, and they roll back to a contained area by the chipping mat.</p>
   <div class="figure">
     <img src="p6-ramp-overview.jpg" alt="Ball retrieval ramp overview" style="max-width:560px;">
+    <p class="caption">Ball Retrieval Ramp</p>
   </div>
 
   <div class="subhead"><h3>Feedback</h3></div>
@@ -428,6 +437,7 @@
   <p>To improve the prototype, users provided feedback on the final step of ball management: positioning the balls more easily on the chipping mat. The current prototypes do not account for this action; the ramp just feeds to a basic corral. Thus, some sort of ball dispenser would be useful.</p>
   <div class="figure">
     <img src="p6-feedback-photo.jpg" alt="Full prototype assembly" style="max-width:560px;">
+    <p class="caption">Preliminary Prototype System</p>
   </div>
 </div>
 
@@ -439,6 +449,7 @@
   <p>From the user feedback, I designed the third works-like prototype for the final prototype, a ball dispenser. The ball dispenser releases one ball at a time through the push of a lever (either with a golf club or the user's foot). The design blocks two balls from being released using two offset arms.</p>
   <div class="figure">
     <img src="p6-ball-dispenser.jpg" alt="Ball dispenser prototype" style="max-width:500px;">
+    <p class="caption">Ball Dispenser</p>
   </div>
 
   <div class="subhead"><h3>Full System</h3></div>
@@ -448,6 +459,7 @@
   <p>Revisiting the functional model, it includes the same main function with one key addition from the redesign. After the ball is caught in the net, there is now a functional loop in the model where the user helps retrieve the ball and the ball is sent back to the mat to be hit again. The output flows still apply, only the process is on loop with the addition of the ramp and ball dispenser.</p>
   <div class="figure framed">
     <img src="p6-functional-after.jpg" alt="Functional model after redesign">
+    <p class="caption">Functional Model After Redesign</p>
   </div>
 </div>
 
@@ -457,12 +469,13 @@
 
   <div class="subhead"><h3>Beta Prototype Plans</h3></div>
   <p>Moving forward, I will develop a beta prototype of the system, focusing on the ball ramp. The works-like cardboard prototype is functional but has stability issues and is not portable according to user feedback. The beta prototype will address these issues with a more robust design and proper materials and fasteners. In addition, I plan to update the ball dispenser to tighten tolerances and reduce out-of-plane motion.</p>
+  <div class="figure">
+    <img src="p6-cad-ramp.jpg" alt="CAD render of beta ramp design" style="max-width:480px;">
+    <p class="caption">Ramp Beta Prototype Concept</p>
+  </div>
 
   <div class="subhead"><h3>Future Improvements</h3></div>
   <p>In addition to the beta prototype, I also plan to make other future improvements to the chipping net design. Another piece of user feedback I received was that it would be better if the balls could be fed to the ramp automatically, so the user does not have to walk to the net to retrieve the balls. To address this, I will ideate ways to automate the ball retrieval and add another component to the existing prototype.</p>
-  <div class="figure">
-    <img src="p6-cad-ramp.jpg" alt="CAD render of beta ramp design" style="max-width:480px;">
-  </div>
 </div>
 
 <footer>
