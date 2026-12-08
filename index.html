@@ -711,18 +711,42 @@
       topImageFit: "contain",
       topImageAspect: "2.59",
       topImageBg: "#ffffff"
+    },
+    // --- CLASS PROJECT, REMOVE WHEN DONE ---
+    {
+      number: "06",
+      title: "Designing a Ball Management System for a Golf Chipping Net",
+      role: "User-Centered Design Project",
+      description: "Designed a ball management system that interfaces with a golf chipping net, reducing time to retrieve balls and discomfort from repositioning them during practice.",
+      tags: ["User-Centered Design", "Prototyping"],
+      image: "p6-hero.jpg",
+      externalPage: "class-project-6.html"
     }
+    // --- END CLASS PROJECT ---
   ];
 
   const grid = document.getElementById("project-grid");
   grid.innerHTML = projects.map((p, i) => {
     const isLastAndOdd = (projects.length % 2 === 1) && (i === projects.length - 1);
+    const imageStyle = `${p.cardImageAspect ? `aspect-ratio:${p.cardImageAspect};` : ""}${p.cardImageBg ? `background:${p.cardImageBg};` : ""}`;
+    const imageInner = `${p.image ? `<img src="${p.image}" alt="${p.title}" style="object-fit:${p.cardImageFit || "cover"};">` : `<span>PROJECT IMAGE</span>`}<div class="card-number">${p.number}</div>`;
+
+    if (p.externalPage) {
+      return `
+    <div class="card${isLastAndOdd ? " card-centered" : ""}">
+      <a class="card-image" href="${p.externalPage}" style="${imageStyle}">${imageInner}</a>
+      <a href="${p.externalPage}" style="text-decoration:none; color:inherit;"><h3>${p.title}</h3></a>
+      <div class="role">${p.role}</div>
+      <div class="desc">${p.description}</div>
+      <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+      <a class="card-link" href="${p.externalPage}">View project <span class="arrow">→</span></a>
+    </div>
+  `;
+    }
+
     return `
     <div class="card${isLastAndOdd ? " card-centered" : ""}">
-      <div class="card-image card-trigger" data-index="${i}" style="${p.cardImageAspect ? `aspect-ratio:${p.cardImageAspect};` : ""}${p.cardImageBg ? `background:${p.cardImageBg};` : ""}">
-        ${p.image ? `<img src="${p.image}" alt="${p.title}" style="object-fit:${p.cardImageFit || "cover"};">` : `<span>PROJECT IMAGE</span>`}
-        <div class="card-number">${p.number}</div>
-      </div>
+      <div class="card-image card-trigger" data-index="${i}" style="${imageStyle}">${imageInner}</div>
       <h3 class="card-trigger" data-index="${i}">${p.title}</h3>
       <div class="role">${p.role}</div>
       <div class="desc">${p.description}</div>
@@ -857,7 +881,7 @@
 
   grid.addEventListener("click", (e) => {
     const trigger = e.target.closest(".card-link, .card-trigger");
-    if(!trigger) return;
+    if(!trigger || trigger.dataset.index === undefined) return;
     e.preventDefault();
     openModal(projects[Number(trigger.dataset.index)]);
   });
